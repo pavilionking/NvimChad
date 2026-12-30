@@ -73,16 +73,16 @@ local plugins = {
       require("core.utils").load_mappings "codeium"
     end,
   }, ]]
-  {
-    'luozhiya/fittencode.nvim',
-    event = "VeryLazy",
-    config = function()
-      require('fittencode').setup(fitten)
-    end,
-    init = function()
-      require("core.utils").load_mappings "fittencode"
-    end,
-  },
+  -- {
+  --   'luozhiya/fittencode.nvim',
+  --   event = "VeryLazy",
+  --   config = function()
+  --     require('fittencode').setup(fitten)
+  --   end,
+  --   init = function()
+  --     require("core.utils").load_mappings "fittencode"
+  --   end,
+  -- },
   {
     'lukas-reineke/virt-column.nvim',
     tag = "v1.5.6",
@@ -198,6 +198,34 @@ local plugins = {
         default_replace_multi_buffer_options = "egcI",
       })
     end,
+  },
+  {
+    "yetone/avante.nvim",
+    event = "VeryLazy",
+    lazy = false,
+    version = false, -- set this if you want to always pull the latest change
+    opts = {
+      provider = "deepseek",
+      vendors = {
+        deepseek = {
+          __inherited_from = "openai",
+          api_key_name = "DEEPSEEK_API_KEY",
+          endpoint = "https://api.deepseek.com",
+          model = "deepseek-coder",
+        },
+      },
+    },
+    -- if you want to build from source then do `make BUILD_FROM_SOURCE=true`
+    build = "make",
+    -- build = "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false" -- for windows
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "stevearc/dressing.nvim",
+      "nvim-lua/plenary.nvim",
+      "MunifTanjim/nui.nvim",
+      --- The below dependencies are optional,
+      "nvim-tree/nvim-web-devicons",
+    },
   }
 }
 

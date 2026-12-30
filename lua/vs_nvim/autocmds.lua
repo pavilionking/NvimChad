@@ -16,12 +16,23 @@ local autocmd = vim.api.nvim_create_autocmd
 -- })
 
 -- 自动切换输入法，需要安装 im-select
+-- 用绝对路径，避免 VS Code 启动时 PATH 缺失导致找不到 im-select（E475）
+local imSelect = "/usr/local/bin/im-select"
+local defaultIM = "com.apple.keylayout.ABC"
+local currentIM = defaultIM
+-- local currentIM = "com.aodaren.inputmethod.Qingg"
+
 autocmd("InsertLeave", {
   group = myAutoGroup,
-  callback = require("custom.im-select").macInsertLeave,
+  callback = function()
+    currentIM = vim.fn.system({ imSelect })
+    vim.fn.system({ imSelect, defaultIM })
+  end,
 })
 
 autocmd("InsertEnter", {
   group = myAutoGroup,
-  callback = require("custom.im-select").macInsertEnter,
+  callback = function()
+    vim.fn.system({ imSelect, currentIM })
+  end,
 })

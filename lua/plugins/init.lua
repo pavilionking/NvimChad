@@ -284,7 +284,6 @@ local default_plugins = {
       filetypes = { 'javascriptreact', 'typescriptreact', 'html', 'vue', 'tsx', 'jsx' },
     },
   },
-
 }
 
 local config = require("core.utils").load_config()

@@ -34,6 +34,13 @@ opt.whichwrap:append "<>[]hl"
 
 g.mapleader = ","
 
+-- easymotion
+g.EasyMotion_do_mapping = 0
+g.EasyMotion_smartcase = 1
+g.EasyMotion_startofline = 1
+g.EasyMotion_keys = 'etovxqpdygfwblzhckisuranmj'
+g.EasyMotion_verbose = 0
+
 -- disable some default providers
 for _, provider in ipairs { "node", "perl", "python3", "ruby" } do
   vim.g["loaded_" .. provider .. "_provider"] = 0

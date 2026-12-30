@@ -21,10 +21,19 @@ local plugins = {
     cmd = { "HopLine", "HopLineStart", "HopWord", "HopPattern", "HopChar1", "HopChar2", "HopAnywhere" }, 
     config = function()
       require('hop').setup {
-        keys = "etovxqpdygfblzhckisuranmj", 
+        keys = "etovxqpdygfwblzhckisuranmj",
       }
     end
   },
+  -- {
+  --   'easymotion/vim-easymotion',
+  --   event = "VeryLazy",
+  --   init = function()
+  --   end,
+  --   config = function()
+  --     require('vs_nvim.utils').load_mappings "easymotion"
+  --   end
+  -- },
   {
     "kylechui/nvim-surround",
     version = "*", -- Use for stability; omit to use `main` branch for the latest features
